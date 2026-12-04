@@ -76,6 +76,48 @@ taskInput.addEventListener("keypress", function(event) {
         addTask();
     }
 });
+.stats {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
 
+.stat-box {
+    flex: 1;
+    text-align: center;
+    background: #eef2ff;
+    padding: 12px 5px;
+    border-radius: 10px;
+}
+
+.stat-box h2 {
+    color: #4338ca;
+}
+
+.stat-box p {
+    color: #666;
+}
+
+.subtitle {
+    color: #777;
+}
+
+.task-date {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.task-info {
+    flex: 1;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 30px;
+}
 // Show saved tasks when page loads
 displayTasks();
