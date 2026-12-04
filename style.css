@@ -1,92 +1,143 @@
 
-const taskInput = document.getElementById("taskInput");
-const addBtn = document.getElementById("addBtn");
-const taskList = document.getElementById("taskList");
-
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-function displayTasks() {
-    taskList.innerHTML = "";
-
-    tasks.forEach((task, index) => {
-        const li = document.createElement("li");
-
-        const taskInfo = document.createElement("div");
-        taskInfo.className = "task-info";
-
-        const span = document.createElement("span");
-        span.textContent = task.text;
-
-        if (task.completed) {
-            span.classList.add("completed");
-        }
-
-        span.addEventListener("click", function() {
-            tasks[index].completed = !tasks[index].completed;
-            saveTasks();
-        });
-
-        const date = document.createElement("small");
-        date.className = "task-date";
-        date.textContent = "Added: " + task.date;
-
-        taskInfo.appendChild(span);
-        taskInfo.appendChild(date);
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-        deleteBtn.className = "deleteBtn";
-
-        deleteBtn.addEventListener("click", function() {
-            tasks.splice(index, 1);
-            saveTasks();
-        });
-
-        li.appendChild(taskInfo);
-        li.appendChild(deleteBtn);
-
-        taskList.appendChild(li);
-    });
-
-    // Update task counters
-    document.getElementById("totalTasks").textContent = tasks.length;
-
-    document.getElementById("completedTasks").textContent =
-        tasks.filter(task => task.completed).length;
-
-    document.getElementById("pendingTasks").textContent =
-        tasks.filter(task => !task.completed).length;
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #ede9fe);
+    margin: 0;
+    padding: 20px;
 }
 
-function addTask() {
-    const text = taskInput.value.trim();
+.container {
+    max-width: 550px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
 
-    if (text === "") {
-        alert("Please enter a task!");
-        return;
+h1 {
+    text-align: center;
+    color: #4338ca;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+}
+
+h3 {
+    color: #333;
+    margin-top: 25px;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    flex: 1;
+    text-align: center;
+    background: #eef2ff;
+    padding: 12px 5px;
+    border-radius: 10px;
+}
+
+.stat-box h2 {
+    color: #4338ca;
+    margin: 5px;
+}
+
+.stat-box p {
+    color: #666;
+    margin: 5px;
+}
+
+.task-input {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+button {
+    padding: 12px 16px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3730a3;
+}
+
+ul {
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    background: #f8fafc;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-info {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task-date {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.deleteBtn {
+    background: #ef4444;
+}
+
+.deleteBtn:hover {
+    background: #b91c1c;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media (max-width: 450px) {
+    .container {
+        padding: 15px;
     }
 
-    tasks.push({
-        text: text,
-        completed: false,
-        date: new Date().toLocaleDateString()
-    });
-
-    taskInput.value = "";
-    saveTasks();
-}
-
-function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-    displayTasks();
-}
-
-addBtn.addEventListener("click", addTask);
-
-taskInput.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addTask();
+    .stats {
+        gap: 5px;
     }
-});
 
-displayTasks();
+    .task-input {
+        flex-direction: column;
+    }
+}
